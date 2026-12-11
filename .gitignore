@@ -10,6 +10,8 @@ abc.history
 *.ghw
 *.vcd
 
+# VSCode
 .vscode/
+*.code-workspace
 .micropico
 temp/
