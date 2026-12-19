@@ -1,5 +1,5 @@
 '''
-Pico-ICE utils
+Pico-ICE serial loader
 
 by Diamino 2026
 '''
@@ -63,7 +63,7 @@ def read_from_serial(file_size: int, chunk_size: int = SERIAL_CHUNK_SIZE):  # ->
     micropython.kbd_intr(3)
 
 
-def write_to_bytearray(bg, file_size: int) -> bytearray:  # type Iterator[bytes] not supported
+def write_to_bytearray(bg, file_size: int) -> bytearray:
     ba = bytearray(file_size)
     offset = 0
     for b in bg:
@@ -72,7 +72,7 @@ def write_to_bytearray(bg, file_size: int) -> bytearray:  # type Iterator[bytes]
     return ba
 
 
-def read_from_bytearray(ba: bytearray, chunk_size: int):  # type Iterator[bytes] not supported
+def read_from_bytearray(ba: bytearray, chunk_size: int):
     n_chunks = len(ba) // chunk_size
     remaining = len(ba) % chunk_size
     for chunk_no in range(n_chunks):
@@ -82,14 +82,14 @@ def read_from_bytearray(ba: bytearray, chunk_size: int):  # type Iterator[bytes]
         yield ba[-remaining:]
 
 
-def write_to_cram(bg) -> None:  # type Iterator[bytes] not supported
+def write_to_cram(bg) -> None:
     icecram.ice_cram_open()
     for b in bg:
         icecram.ice_cram_write(b)
     icecram.ice_cram_close()
 
 
-def write_to_flash(bg) -> None:  # type Iterator[bytes] not supported
+def write_to_flash(bg) -> None:
     buffer = bytearray(iceflash.ICE_FLASH_PAGE_SIZE)
     bufptr = 0
     flash_offset = 0
@@ -136,7 +136,7 @@ def load_from_serial(wait_after_load: int) -> None:
             write_to_cram(read_from_serial(file_size))
         elif target == TARGET_FLASH:
             # write_to_flash(read_from_serial(file_size))
-            # Seems not to work. Maybe receieving via serial is too slow
+            # Seems not to work. Maybe receiving via serial is too slow
             pass
         time.sleep(wait_after_load)
 

@@ -63,6 +63,11 @@ The micropython folder contains modules to use the ICE FPGA on the Pico-ICE in c
 
 The Makefiles in the VHDL examples contain targets `make cram_upy` and `make prog_upy` to load the bitstream into CRAM or Flash respectively at the end of the make process using the `send_bitstream.py` script. This script requires the `pyserial` package to be installed (`pip install pyserial`).
 
+To use the DFU version of the upload scripts, you have to install the high level USB device package via `mpremote`:
+```
+$ mpremote mip install usb-device
+```
+
 ## Components of the `blinky_uart` example
  * UART - Sends data from ROM when data is received.
  * ROM - Stores a small piece of text
